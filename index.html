@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talha Ali — Cybersecurity</title>
+  <meta name="description" content="Talha Ali — cybersecurity. Application security, secure code review and static analysis.">
+
+  <!-- A security person's site should lock itself down too. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #1A1C1F;
+      --surface: #212429;
+      --line: #2D3036;
+      --text: #E7E5E0;
+      --soft: #D4D2CC;
+      --muted: #A09F99;
+      --accent: #8CC9A3;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: #5C5F66;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover { text-decoration-color: currentColor; }
+    ::selection { background: var(--accent); color: var(--bg); }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 96px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 104px;
+    }
+
+    /* ---------- hero ---------- */
+    h1 { margin: 0; font-size: clamp(48px, 9vw, 64px); line-height: 1; font-weight: 600; letter-spacing: -0.035em; }
+    .title { display: block; margin-top: 14px; font-size: 20px; font-weight: 500; }
+    .niche { display: block; margin-top: 8px; font-family: var(--mono); font-size: 13px; line-height: 1.6; color: var(--accent); }
+    .tagline { margin: 28px 0 0; font-size: 22px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; color: var(--muted); }
+
+    /* tap/hover to declassify */
+    .redact { background: #4A4D54; border-radius: 3px; cursor: help; transition: background .25s; }
+    .redact span { opacity: 0; color: var(--text); transition: opacity .25s; }
+    .redact:hover, .redact:focus { background: transparent; outline: none; }
+    .redact:hover span, .redact:focus span { opacity: 1; }
+
+    /* ---------- section labels ---------- */
+    h2 { margin: 0 0 20px; font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--muted); }
+    h3 { margin: 32px 0 14px; font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    h3:first-of-type { margin-top: 0; }
+
+    /* ---------- projects ---------- */
+    .project {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 22px 0; border-top: 1px solid var(--line); text-decoration: none;
+    }
+    .project:last-child { border-bottom: 1px solid var(--line); }
+    .project-head { display: flex; justify-content: space-between; gap: 16px; }
+    .project-name { font-weight: 600; font-size: 17px; }
+    .project:hover .project-name { text-decoration: underline; text-underline-offset: 4px; }
+    .arrow { color: var(--muted); transition: transform .2s, color .2s; }
+    .project:hover .arrow { color: var(--accent); transform: translate(2px, -2px); }
+    .project p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+    .stack { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 4px; }
+
+    /* ---------- skill pills ---------- */
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px 7px 11px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+      font-size: 14px; color: var(--soft);
+      transition: border-color .2s;
+    }
+    .pill:hover { border-color: #4A4D54; }
+    .pill img { width: 17px; height: 17px; display: block; }
+    .pill.text { font-family: var(--mono); font-size: 12px; padding: 7px 12px; background: transparent; }
+
+    /* ---------- off the clock ---------- */
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+    .two strong { display: block; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+    .two p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+    /* ---------- contact ---------- */
+    .contact {
+      padding: 32px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 14px;
+    }
+    .contact h2 { color: var(--accent); margin-bottom: 16px; }
+    .contact .big { margin: 0; font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: -0.015em; }
+    .contact .small { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 22px; font-family: var(--mono); font-size: 14px; }
+    .links a { padding: 6px 0; }
+
+    /* ---------- education ---------- */
+    .edu { padding-top: 22px; border-top: 1px solid var(--line); }
+    .edu-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; }
+    .edu strong { display: block; font-weight: 600; font-size: 16px; }
+    .edu .degree { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
+    .edu .when { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .edu .courses { margin: 16px 0 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
+
+    footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+      margin-top: -48px;
+    }
+
+    @media (max-width: 520px) {
+      main { padding-top: 64px; gap: 80px; }
+      .contact { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- ========== HERO ========== -->
+  <section>
+    <h1>Talha Ali</h1>
+    <span class="title">Cybersecurity</span>
+    <span class="niche">application security · secure code review · static analysis</span>
+    <p class="tagline">
+      I like finding out how things break
+      <span class="redact" tabindex="0" aria-label="before someone else does."><span>before someone else does.</span></span>
+    </p>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section>
+    <h2>projects</h2>
+    <div>
+      <!-- TODO: point each href at the project's own repo -->
+      <a class="project" href="https://github.com/at0919" target="_blank" rel="noopener noreferrer">
+        <span class="project-head"><span class="project-name">Sentinel</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <p>A SAST tool written in Python, trained on insecure .NET projects to detect vulnerabilities before code ships.</p>
+        <span class="stack">python · machine learning · .net</span>
+      </a>
+      <a class="project" href="https://github.com/at0919" target="_blank" rel="noopener noreferrer">
+        <span class="project-head"><span class="project-name">InboxDefender</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <p>Phishing email analyzer. Flags malicious links, spoofed senders and social-engineering language, then explains why.</p>
+        <span class="stack">python · fastapi · openai</span>
+      </a>
+      <!-- TODO: real project name -->
+      <a class="project" href="https://github.com/at0919" target="_blank" rel="noopener noreferrer">
+        <span class="project-head"><span class="project-name">Threat Intel Platform</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <p>Maps observed attacker behaviour to MITRE ATT&amp;CK techniques, so you can see what an adversary is actually doing.</p>
+        <span class="stack">python · fastapi · att&amp;ck</span>
+      </a>
+      <!-- TODO: real project name -->
+      <a class="project" href="https://github.com/at0919" target="_blank" rel="noopener noreferrer">
+        <span class="project-head"><span class="project-name">OSINT Tool</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <p>Gathers public intelligence on a target and pulls it into one place for recon.</p>
+        <span class="stack">python · fastapi</span>
+      </a>
+      <a class="project" href="https://github.com/at0919" target="_blank" rel="noopener noreferrer">
+        <span class="project-head"><span class="project-name">VigilantEye</span><span class="arrow" aria-hidden="true">↗</span></span>
+        <p>Port scanner that finds what's open on a host and identifies the services listening behind it.</p>
+        <span class="stack">python · sockets · tcp/ip</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <!-- Icons live in /icons (run get_icons.py once to download them). -->
+  <section>
+    <h2>skills</h2>
+
+    <h3>Languages &amp; stack</h3>
+    <ul class="pills">
+      <li class="pill"><img src="icons/python.svg" alt="">Python</li>
+      <li class="pill"><img src="icons/rust.svg" alt="">Rust</li>
+      <li class="pill"><img src="icons/c.svg" alt="">C</li>
+      <li class="pill"><img src="icons/c-plusplus.svg" alt="">C++</li>
+      <li class="pill"><img src="icons/c-sharp.svg" alt="">C#</li>
+      <li class="pill"><img src="icons/java.svg" alt="">Java</li>
+      <li class="pill"><img src="icons/javascript.svg" alt="">JavaScript</li>
+      <li class="pill"><img src="icons/typescript-icon.svg" alt="">TypeScript</li>
+      <li class="pill"><img src="icons/database.svg" alt="">SQL</li>
+      <li class="pill"><img src="icons/react.svg" alt="">React</li>
+      <li class="pill"><img src="icons/nextdotjs.svg" alt="">Next.js</li>
+      <li class="pill"><img src="icons/tailwindcss-icon.svg" alt="">Tailwind CSS</li>
+      <li class="pill"><img src="icons/fastapi-icon.svg" alt="">FastAPI</li>
+      <li class="pill"><img src="icons/firebase.svg" alt="">Firebase</li>
+      <li class="pill"><img src="icons/mongodb-icon.svg" alt="">MongoDB</li>
+      <li class="pill"><img src="icons/redis.svg" alt="">Redis</li>
+      <li class="pill"><img src="icons/docker-icon.svg" alt="">Docker</li>
+      <li class="pill"><img src="icons/amazonwebservices-wordmark.svg" alt="">AWS</li>
+      <li class="pill"><img src="icons/api.svg" alt="">REST APIs</li>
+      <li class="pill"><img src="icons/auth0.svg" alt="">Auth0</li>
+      <li class="pill"><img src="icons/git-icon.svg" alt="">Git</li>
+      <li class="pill"><img src="icons/linux-tux.svg" alt="">Linux</li>
+    </ul>
+
+    <h3>Security</h3>
+    <ul class="pills">
+      <li class="pill"><img src="icons/shield.svg" alt="">Zero Trust</li>
+      <li class="pill"><img src="icons/shield-lock.svg" alt="">MFA</li>
+      <li class="pill"><img src="icons/shield-bolt.svg" alt="">AI Security</li>
+      <li class="pill"><img src="icons/shield-check.svg" alt="">RBAC</li>
+      <li class="pill"><img src="icons/key.svg" alt="">OAuth 2.0 / OIDC</li>
+      <li class="pill"><img src="icons/code.svg" alt="">Secure code review</li>
+      <li class="pill"><img src="icons/scan.svg" alt="">SAST</li>
+      <li class="pill"><img src="icons/burpsuite.svg" alt="">Burp Suite</li>
+      <li class="pill"><img src="icons/wireshark.svg" alt="">Wireshark</li>
+    </ul>
+
+    <h3>Frameworks &amp; standards</h3>
+    <ul class="pills">
+      <li class="pill text">NIST CSF 2.0</li>
+      <li class="pill text">NIST SP 800-53</li>
+      <li class="pill text">ITSG-33</li>
+      <li class="pill text">MITRE ATT&amp;CK</li>
+      <li class="pill text">OWASP Top 10</li>
+      <li class="pill text">OWASP ASVS</li>
+      <li class="pill text">CWE Top 25</li>
+      <li class="pill text">CIS Controls</li>
+      <li class="pill text">ISO/IEC 27001</li>
+      <li class="pill text">STRIDE</li>
+    </ul>
+  </section>
+
+  <!-- ========== OFF THE CLOCK ========== -->
+  <section>
+    <h2>off the clock</h2>
+    <div class="two">
+      <div><strong>Football</strong><p>Played in high school, now getting into coaching.</p></div>
+      <!-- TODO: your shotByT Instagram link -->
+      <div><strong>Drones</strong><p>Aerial photo and video on <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">shotByT</a>.</p></div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="contact">
+    <h2>got something?</h2>
+    <p class="big">Have code you want looked at security-wise?</p>
+    <p class="small">Or found something you think is worth a closer look? Send it over and I'll dig in.</p>
+    <div class="links">
+      <a href="mailto:talhaali3@cmail.carleton.ca">talhaali3@cmail.carleton.ca</a>
+      <a href="https://github.com/at0919" target="_blank" rel="noopener noreferrer">github</a>
+      <!-- TODO: your LinkedIn URL -->
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    </div>
+  </section>
+
+  <!-- ========== EDUCATION ========== -->
+  <section class="edu">
+    <div class="edu-head">
+      <div>
+        <strong>Carleton University</strong>
+        <span class="degree">Bachelor of Cybersecurity (Honours)</span>
+      </div>
+      <span class="when">expected 2029</span>
+    </div>
+    <p class="courses">Relevant coursework: Security &amp; Privacy · Operating Systems Security · Abstract Data Types &amp; Algorithms · Object-Oriented Programming</p>
+  </section>
+
+  <footer>
+    <span>© 2026 talha ali</span>
+    <span>served over https, obviously</span>
+  </footer>
+
+</main>
+</body>
+</html>
